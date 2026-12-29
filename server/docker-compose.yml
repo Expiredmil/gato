@@ -1,0 +1,22 @@
+# Paste into TrueNAS: Apps > Discover Apps > menu (three dots) > Install via YAML.
+# Replace /mnt/tank/gato with the path of your own dataset. See README.md.
+services:
+  pocketbase:
+    image: alpine:3.22
+    restart: unless-stopped
+    user: "568:568" # the built-in TrueNAS "apps" user
+    command:
+      - /pb/pocketbase
+      - serve
+      - --http=0.0.0.0:8090
+      - --dir=/pb/pb_data
+      - --migrationsDir=/pb/pb_migrations
+      - --automigrate=false
+    ports:
+      - "8090:8090"
+    volumes:
+      - /mnt/ez4/gato/pocketbase:/pb/pocketbase:ro
+      - /mnt/ez4/gato/pb_migrations:/pb/pb_migrations:ro
+      - /mnt/ez4/gato/pb_data:/pb/pb_data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
