@@ -1,4 +1,4 @@
-import 'package:gato/data/cat_repository.dart';
+import 'package:gato/data/repository/cat_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Signs in or creates an account. Pops with `true` on success.

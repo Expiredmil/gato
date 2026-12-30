@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:gato/data/cat.dart';
-import 'package:gato/data/cat_repository.dart';
-import 'package:gato/data/photo.dart';
+import 'package:gato/data/model/cat.dart';
+import 'package:gato/data/repository/cat_repository.dart';
+import 'package:gato/data/model/photo.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 

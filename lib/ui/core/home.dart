@@ -1,5 +1,5 @@
-import 'package:gato/data/cat.dart';
-import 'package:gato/data/cat_repository.dart';
+import 'package:gato/data/model/cat.dart';
+import 'package:gato/data/repository/cat_repository.dart';
 import 'package:gato/ui/auth/sign_in_page.dart';
 import 'package:gato/ui/cats/add_cat_page.dart';
 import 'package:gato/ui/cats/cat_page.dart';

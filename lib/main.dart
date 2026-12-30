@@ -1,4 +1,4 @@
-import 'package:gato/data/cat_repository.dart';
+import 'package:gato/data/repository/cat_repository.dart';
 import 'package:gato/ui/core/home.dart';
 import 'package:material_ui/material_ui.dart';
 

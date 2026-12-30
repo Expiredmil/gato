@@ -1,5 +1,5 @@
-import 'package:gato/data/cat.dart';
-import 'package:gato/data/cat_repository.dart';
+import 'package:gato/data/model/cat.dart';
+import 'package:gato/data/repository/cat_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shows one cat. Pops with `true` if its owner deleted it.

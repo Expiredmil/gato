@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gato/data/cat.dart';
-import 'package:gato/data/cat_repository.dart';
-import 'package:gato/data/photo.dart';
+import 'package:gato/data/model/cat.dart';
+import 'package:gato/data/repository/cat_repository.dart';
+import 'package:gato/data/model/photo.dart';
 import 'package:gato/main.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

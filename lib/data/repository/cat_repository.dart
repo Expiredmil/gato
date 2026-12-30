@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:pocketbase/pocketbase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'cat.dart';
+import '../model/cat.dart';
 
 const pocketBaseUrl = String.fromEnvironment(
   'POCKETBASE_URL',
