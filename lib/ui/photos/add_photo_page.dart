@@ -1,22 +1,23 @@
 import 'dart:typed_data';
 
-import 'package:gato/data/model/cat.dart';
-import 'package:gato/data/repository/cat_repository.dart';
-import 'package:gato/data/model/photo.dart';
+import 'package:gato/data/repository/photo_repository.dart';
+import 'package:gato/data/services/pocketbase.dart';
+import 'package:gato/data/model/prepare_photo.dart';
+import 'package:gato/domain/models/photo.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Picks and posts a photo. Pops with `true` once it is posted.
-class AddCatPage extends StatefulWidget {
-  const AddCatPage({super.key, required this.repository});
+class AddPhotoPage extends StatefulWidget {
+  const AddPhotoPage({super.key, required this.repository});
 
-  final CatRepository repository;
+  final PhotoRepository repository;
 
   @override
-  State<AddCatPage> createState() => _AddCatPageState();
+  State<AddPhotoPage> createState() => _AddPhotoPageState();
 }
 
-class _AddCatPageState extends State<AddCatPage> {
+class _AddPhotoPageState extends State<AddPhotoPage> {
   final _message = TextEditingController();
   final _tags = TextEditingController();
   Uint8List? _photo;
@@ -58,7 +59,7 @@ class _AddCatPageState extends State<AddCatPage> {
   });
 
   Future<void> _post() => _run(() async {
-    await widget.repository.addCat(
+    await widget.repository.addPhoto(
       jpeg: _photo!,
       message: _message.text.trim(),
       tags: parseTags(_tags.text),
@@ -70,7 +71,7 @@ class _AddCatPageState extends State<AddCatPage> {
   Widget build(BuildContext context) {
     final photo = _photo;
     return Scaffold(
-      appBar: AppBar(title: const Text('Add a cat')),
+      appBar: AppBar(title: const Text('Add a photo')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 500),

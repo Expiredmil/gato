@@ -31,7 +31,7 @@ and tags. These steps assume a pool called `tank` and an amd64 machine; change
    /pb/pocketbase superuser upsert you@example.com 'a-long-password'
    ```
 
-The dashboard is at `http://<truenas-ip>:8090/_/`. The `cats` collection is
+The dashboard is at `http://<truenas-ip>:8090/_/`. The `photos` collection is
 created automatically.
 
 ## Run the app against it

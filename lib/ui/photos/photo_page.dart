@@ -1,13 +1,14 @@
-import 'package:gato/data/model/cat.dart';
-import 'package:gato/data/repository/cat_repository.dart';
+import 'package:gato/data/repository/photo_repository.dart';
+import 'package:gato/data/services/pocketbase.dart';
+import 'package:gato/domain/models/photo.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Shows one cat. Pops with `true` if its owner deleted it.
-class CatPage extends StatelessWidget {
-  const CatPage({super.key, required this.repository, required this.cat});
+/// Shows one photo. Pops with `true` if its owner deleted it.
+class PhotoPage extends StatelessWidget {
+  const PhotoPage({super.key, required this.repository, required this.photo});
 
-  final CatRepository repository;
-  final Cat cat;
+  final PhotoRepository repository;
+  final Photo photo;
 
   Future<void> _delete(BuildContext context) async {
     final confirmed = await showDialog<bool>(
@@ -29,7 +30,7 @@ class CatPage extends StatelessWidget {
     );
     if (confirmed != true) return;
     try {
-      await repository.deleteCat(cat);
+      await repository.deletePhoto(photo);
       if (context.mounted) Navigator.of(context).pop(true);
     } catch (error) {
       if (!context.mounted) return;
@@ -43,7 +44,7 @@ class CatPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          if (repository.isOwner(cat))
+          if (repository.isOwner(photo))
             IconButton(
               tooltip: 'Delete',
               icon: const Icon(Icons.delete),
@@ -59,17 +60,17 @@ class CatPage extends StatelessWidget {
               maxHeight: MediaQuery.sizeOf(context).height * 0.7,
             ),
             child: Image.network(
-              cat.imageUrl,
+              photo.imageUrl,
               fit: BoxFit.contain,
               errorBuilder: (_, _, _) =>
                   const Icon(Icons.broken_image, size: 64),
             ),
           ),
-          if (cat.message.isNotEmpty)
+          if (photo.message.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 16),
               child: Text(
-                cat.message,
+                photo.message,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
@@ -77,7 +78,7 @@ class CatPage extends StatelessWidget {
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: [for (final tag in cat.tags) Chip(label: Text('#$tag'))],
+            children: [for (final tag in photo.tags) Chip(label: Text('#$tag'))],
           ),
         ],
       ),
